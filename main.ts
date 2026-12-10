@@ -7,7 +7,10 @@
 // hired them. A named third party (Priya) acts back, the speaker is
 // trapped in a role they walked into by accident, and the whole scene
 // lands in one breath: wrong place, full commitment, irreversible
-// consequence.
+// consequence. The field of 943 entries is saturated with external
+// obstacles (traffic, alarms, cats, geese, GPS recalculations,
+// elevators); this line takes the open dimension - absorbed by the
+// wrong event until the event changes your life.
 //
 // Runtime: Node standard library only (node:fs), so the same file runs
 // under Node and Bun. The grader's output directory comes from
