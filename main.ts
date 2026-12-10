@@ -18,7 +18,7 @@
 // outside the grader:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 
 const MAX_CHARS = 200; // bounty gate: 1..200 characters, UTF-8, one line
 
@@ -43,9 +43,11 @@ function validateEntry(text: string): number {
 
 function main(): void {
   const chars = validateEntry(ENTRY);
-  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  const outDir =
+    process.env.MAKEFUN_OUTPUT_DIR ?? process.env.OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
   writeFileSync(`${outDir}/entry.txt`, ENTRY, "utf8");
+  chmodSync(`${outDir}/entry.txt`, 0o644);
   console.log(`wrote entry.txt (${chars} characters) to ${outDir}`);
 }
 
